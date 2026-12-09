@@ -12,6 +12,7 @@ namespace Teeman\Plugin\SampleData\FakeLegal\Extension;
 use Joomla\CMS\Event\Plugin\AjaxEvent;
 use Joomla\CMS\Event\SampleData\GetOverviewEvent;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Session\Session;
@@ -102,6 +103,9 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
         $db = $this->getDatabase();
         $categoryId = $this->ensureCategory($db);
         $this->ensureMenu($db);
+        $language = Multilanguage::isEnabled($this->getApplication(), $db)
+            ? $this->getApplication()->getLanguage()->getTag()
+            : '*';
         $created = 0;
         foreach ($selected as $key) {
             $languageKey = 'PLG_SAMPLEDATA_FAKELEGAL_DOC_' . strtoupper($key);
@@ -111,12 +115,12 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
                 'intro' => Text::_($languageKey . '_INTRO'),
                 'body' => Text::_($languageKey . '_BODY'),
             ];
-            $articleId = $this->ensureArticle($db, $key, $document, $categoryId);
-            $this->ensureMenuItem($db, $key, $document, $articleId);
+            $articleId = $this->ensureArticle($db, $key, $document, $categoryId, $language);
+            $this->ensureMenuItem($db, $key, $document, $articleId, $language);
             $created++;
         }
         $this->removeUnselected($db, $selected);
-        $this->ensureMenuModule($db);
+        $this->ensureMenuModule($db, $language);
         return $created;
     }
 
@@ -136,7 +140,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
         return (int) $table->id;
     }
 
-    private function ensureArticle($db, string $key, array $document, int $categoryId): int
+    private function ensureArticle($db, string $key, array $document, int $categoryId, string $language): int
     {
         $note = Text::_('PLG_SAMPLEDATA_FAKELEGAL_DOCUMENT_NOTE');
         $query = $db->getQuery(true)
@@ -172,7 +176,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
             'modified' => $now,
             'modified_by' => (int) $this->getApplication()->getIdentity()->id,
             'access' => 1,
-            'language' => '*',
+            'language' => $language,
             'note' => $note,
             'attribs' => '{}',
             'metadata' => '{}',
@@ -226,7 +230,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
         $db->setQuery($query)->execute();
     }
 
-    private function ensureMenuItem($db, string $key, array $document, int $articleId): void
+    private function ensureMenuItem($db, string $key, array $document, int $articleId, string $language): void
     {
         $note = Text::_('PLG_SAMPLEDATA_FAKELEGAL_DOCUMENT_NOTE');
         $query = $db->getQuery(true)
@@ -250,7 +254,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
             'menutype' => 'legal', 'title' => $document['title'], 'alias' => $document['alias'],
             'path' => $document['alias'], 'link' => 'index.php?option=com_content&view=article&id=' . $articleId,
             'type' => 'component', 'published' => 1, 'parent_id' => 1, 'level' => 1,
-            'component_id' => $componentId, 'access' => 1, 'language' => '*', 'note' => $note,
+            'component_id' => $componentId, 'access' => 1, 'language' => $language, 'note' => $note,
             'params' => '{}', 'client_id' => 0,
         ]);
         if (!$table->check() || !$table->store()) {
@@ -258,7 +262,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
         }
     }
 
-    private function ensureMenuModule($db): void
+    private function ensureMenuModule($db, string $language): void
     {
         $note = Text::_('PLG_SAMPLEDATA_FAKELEGAL_DOCUMENT_NOTE');
         $id = $this->findId($db, '#__modules', $note);
@@ -270,7 +274,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
             'title' => Text::_('PLG_SAMPLEDATA_FAKELEGAL_MENU_TITLE'), 'note' => $note, 'module' => 'mod_menu',
             'position' => 'footer', 'published' => 1, 'access' => 1, 'showtitle' => 0,
             'params' => json_encode(['menutype' => 'legal', 'base' => 'index.php', 'tag_id' => '', 'class_sfx' => '', 'showAllChildren' => 0, 'layout' => '_:default', 'moduleclass_sfx' => '', 'cache' => 0]),
-            'client_id' => 0, 'language' => '*',
+            'client_id' => 0, 'language' => $language,
         ]);
         if (!$table->check() || !$table->store()) {
             throw new \RuntimeException(Text::_('PLG_SAMPLEDATA_FAKELEGAL_ERROR_MODULE') . ' ' . $table->getError());
