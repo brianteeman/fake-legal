@@ -181,11 +181,11 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
             'version' => 1,
             'ordering' => 0,
         ])) {
-            throw new \\RuntimeException('Could not bind ' . $document['title'] . ': ' . $article->getError());
+            throw new \RuntimeException('Could not bind ' . $document['title'] . ': ' . $article->getError());
         }
 
         if (!$article->check() || !$article->store(true)) {
-            throw new \\RuntimeException('Could not save ' . $document['title'] . ': ' . $article->getError());
+            throw new \RuntimeException('Could not save ' . $document['title'] . ': ' . $article->getError());
         }
 
         $articleId = (int) $article->get('id');
@@ -193,7 +193,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
         $stageId = (int) $workflow->getDefaultStageByCategory($categoryId);
 
         if (!$stageId) {
-            throw new \\RuntimeException('Could not determine the default workflow stage for ' . $document['title'] . '.');
+            throw new \RuntimeException('Could not determine the default workflow stage for ' . $document['title'] . '.');
         }
 
         $associationQuery = $db->getQuery(true)
@@ -209,7 +209,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
             : $workflow->createAssociation($articleId, $stageId);
 
         if (!$associationSaved) {
-            throw new \\RuntimeException('Could not create the workflow association for ' . $document['title'] . '.');
+            throw new \RuntimeException('Could not create the workflow association for ' . $document['title'] . '.');
         }
 
         return $articleId;
