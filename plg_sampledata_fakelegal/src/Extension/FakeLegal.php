@@ -162,8 +162,8 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
         if (!$article->bind([
             'title' => $document['title'],
             'alias' => $document['alias'],
-            'introtext' => $warning . '<p>' . $document['intro'] . '</p>',
-            'fulltext' => $document['body'],
+            'introtext' => '<p>' . $document['intro'] . '</p>',
+            'fulltext' => $document['body'] . $warning,
             'state' => 1,
             'catid' => $categoryId,
             'created' => $now,
