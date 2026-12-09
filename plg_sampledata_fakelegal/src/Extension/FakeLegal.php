@@ -30,16 +30,16 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
     private const MARKER = 'plg_sampledata_fakelegal';
 
     private const DOCUMENTS = [
-        'copyright' => ['title' => 'Copyright Notice', 'alias' => 'copyright-notice', 'intro' => 'Copyright © 2099 ACME Inc. All rights reserved.', 'body' => '<h2>Ownership</h2><p>All content on this demonstration website, including text, graphics, logos and design elements, is presented as the fictional property of ACME Inc.</p><h2>Permitted use</h2><p>You may view and print material from this website for personal, non-commercial demonstration purposes. No other rights are granted.</p><h2>Contact</h2><p>Questions about this fictional copyright notice may be directed to copyright@example.invalid.</p>'],
-        'terms' => ['title' => 'Terms and Conditions', 'alias' => 'terms-and-conditions', 'intro' => 'These fictional terms describe the imaginary relationship between visitors and ACME Inc.', 'body' => '<h2>About these terms</h2><p>These terms apply to your imaginary use of the ACME Inc. demonstration website at www.example.invalid.</p><h2>Using this website</h2><p>You agree to use this demonstration website lawfully and not to interfere with its operation, security or availability.</p><h2>Website information</h2><p>Content is provided for illustrative purposes. ACME Inc. makes no representation that any information is complete, current or suitable for a particular purpose.</p><h2>Intellectual property</h2><p>All fictional branding and content is presented as belonging to ACME Inc. Nothing on this website grants you a licence to use that material.</p><h2>Changes</h2><p>These sample terms may be changed or replaced at any time as part of the website demonstration.</p><h2>Contact</h2><p>ACME Inc. (fictional), 123 Fake Street, Exampletown. Email: legal@example.invalid.</p>'],
-        'privacy' => ['title' => 'Privacy Policy', 'alias' => 'privacy-policy', 'intro' => 'This fictional privacy notice describes imaginary data practices for the ACME Inc. demonstration website.', 'body' => '<h2>Who we are</h2><p>ACME Inc. is a fictional organisation. This website is a demonstration and the details in this notice do not describe a real data controller.</p><h2>Information we may collect</h2><p>For demonstration purposes, this example lists contact details submitted through forms, account information, technical log information and basic usage information.</p><h2>How information is used</h2><p>In this fictional example, information may be used to respond to enquiries, operate website features, maintain security and understand how visitors use the site.</p><h2>Sharing information</h2><p>This sample describes hypothetical sharing with hosting, support and analytics providers. It does not identify real service providers or actual processing arrangements.</p><h2>Retention and security</h2><p>This example refers to imaginary retention periods and security measures. It should not be taken as a description of actual practices.</p><h2>Your choices</h2><p>For this fictional example, enquiries can be sent to privacy@example.invalid.</p>'],
-        'cookies' => ['title' => 'Cookie Policy', 'alias' => 'cookie-policy', 'intro' => 'A fictional explanation of how cookies might be described on the ACME Inc. demonstration website.', 'body' => '<h2>What are cookies?</h2><p>Cookies are small text files stored by a browser when visiting a website.</p><h2>Types of cookies</h2><p><strong>Essential cookies:</strong> examples used to support core site functions such as navigation and session handling.</p><p><strong>Preference cookies:</strong> examples used to remember display and language choices.</p><p><strong>Analytics cookies:</strong> hypothetical examples used to understand visitor activity.</p><h2>Managing cookies</h2><p>You can manage or remove cookies through your browser settings. The actual cookies used by a real website must be assessed separately.</p><h2>Contact</h2><p>Questions about this fictional policy: cookies@example.invalid.</p>'],
-        'impressum' => ['title' => 'Impressum', 'alias' => 'impressum', 'intro' => 'This is a fictional Impressum for a demonstration website. All names, addresses and registration details are invented.', 'body' => '<h2>Provider information</h2><p><strong>ACME Inc.</strong><br>123 Fake Street<br>Exampletown<br>EX4 0XX<br>United Kingdom — fictional details</p><h2>Represented by</h2><p>Alex Example, Managing Director (fictional).</p><h2>Contact</h2><p>Telephone: +00 0000 000000<br>Email: impressum@example.invalid</p><h2>Register details</h2><p>Fictional registration authority: Example Register Office<br>Registration number: NOT-A-REAL-COMPANY</p><h2>VAT identification</h2><p>Not applicable — fictional sample information.</p>'],
-        'disclaimer' => ['title' => 'Website Disclaimer', 'alias' => 'website-disclaimer', 'intro' => 'A fictional disclaimer explaining the illustrative nature of information on the ACME Inc. website.', 'body' => '<h2>Demonstration content</h2><p>This website and all information displayed on it are fictional and provided solely to demonstrate website layout and functionality.</p><h2>Accuracy</h2><p>Names, addresses, prices, statements and other details may be invented and should not be relied upon.</p><h2>External links</h2><p>Any external destinations mentioned in sample content are illustrative only. A link does not imply endorsement.</p><h2>No professional advice</h2><p>Nothing on this website is legal, financial, technical or other professional advice.</p>'],
-        'accessibility' => ['title' => 'Accessibility Statement', 'alias' => 'accessibility-statement', 'intro' => 'A fictional accessibility statement for the ACME Inc. demonstration website.', 'body' => '<h2>Our commitment</h2><p>ACME Inc. (a fictional organisation) aims to make this demonstration website usable by as many people as possible.</p><h2>Accessibility features</h2><p>This sample statement describes illustrative efforts such as semantic page structure, keyboard access, readable text and sufficient colour contrast. It does not certify that the website meets any accessibility standard.</p><h2>Feedback</h2><p>Tell our imaginary accessibility team about a difficulty at accessibility@example.invalid.</p><h2>Statement review</h2><p>This fictional statement was last reviewed on 1 January 2099.</p>'],
-        'returns' => ['title' => 'Returns and Refunds Policy', 'alias' => 'returns-and-refunds', 'intro' => 'Fictional returns information for the imaginary ACME Inc. online shop.', 'body' => '<h2>Starting a return</h2><p>In this example, customers can request a return by contacting returns@example.invalid within 30 fictional days of receiving an order.</p><h2>Condition of returned items</h2><p>Items should be unused and returned with their original packaging, unless the imaginary support team agrees otherwise.</p><h2>Refunds</h2><p>Approved example refunds are shown as being returned to the original payment method within 10 imaginary business days.</p><h2>Exceptions</h2><p>This sample lists personalised and perishable goods as examples of products that may have different return arrangements.</p>'],
-        'shipping' => ['title' => 'Shipping Policy', 'alias' => 'shipping-policy', 'intro' => 'Fictional delivery information for the imaginary ACME Inc. online shop.', 'body' => '<h2>Order processing</h2><p>Example orders are shown as being prepared within two imaginary business days.</p><h2>Delivery options</h2><p>Standard demonstration delivery: 3–5 fictional business days. Express demonstration delivery: 1–2 fictional business days.</p><h2>Delivery charges</h2><p>Standard delivery: £4.99 (illustrative only). Express delivery: £9.99 (illustrative only).</p><h2>Tracking</h2><p>Where an imaginary tracking service is available, a demonstration tracking link would be sent by email.</p><h2>Delays</h2><p>Delivery estimates are examples and are not promises of actual delivery.</p>'],
-        'community' => ['title' => 'Community Guidelines', 'alias' => 'community-guidelines', 'intro' => 'Fictional participation guidelines for the ACME Inc. demonstration community.', 'body' => '<h2>Be respectful</h2><p>Treat other members with courtesy. Harassment, threats, discrimination and personal attacks are not acceptable.</p><h2>Keep contributions relevant</h2><p>Post in the appropriate area and make contributions useful to the discussion.</p><h2>Protect privacy</h2><p>Do not publish personal information about yourself or others without permission.</p><h2>No spam or unlawful content</h2><p>Do not use the community to distribute spam, malware, misleading material or content that breaks the law.</p><h2>Moderation</h2><p>Moderators of this fictional community may edit or remove contributions that breach these example guidelines.</p>'],
+        'copyright' => 'copyright-notice',
+        'terms' => 'terms-and-conditions',
+        'privacy' => 'privacy-policy',
+        'cookies' => 'cookie-policy',
+        'impressum' => 'impressum',
+        'disclaimer' => 'website-disclaimer',
+        'accessibility' => 'accessibility-statement',
+        'returns' => 'returns-and-refunds',
+        'shipping' => 'shipping-policy',
+        'community' => 'community-guidelines',
     ];
 
     public static function getSubscribedEvents(): array
@@ -97,7 +97,13 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
         $this->ensureMenu($db);
         $created = 0;
         foreach ($selected as $key) {
-            $document = self::DOCUMENTS[$key];
+            $languageKey = 'PLG_SAMPLEDATA_FAKELEGAL_DOC_' . strtoupper($key);
+            $document = [
+                'title' => Text::_($languageKey . '_TITLE'),
+                'alias' => self::DOCUMENTS[$key],
+                'intro' => Text::_($languageKey . '_INTRO'),
+                'body' => Text::_($languageKey . '_BODY'),
+            ];
             $articleId = $this->ensureArticle($db, $key, $document, $categoryId);
             $this->ensureMenuItem($db, $key, $document, $articleId);
             $created++;
@@ -116,7 +122,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
         } else {
             $table->setLocation(1, 'last-child');
         }
-        $table->bind(['title' => 'Legal Documents', 'alias' => 'legal-documents', 'extension' => 'com_content', 'description' => 'Fictional legal and informational sample documents.', 'published' => 1, 'access' => 1, 'language' => '*', 'note' => self::MARKER, 'params' => '{}', 'metadata' => '{}']);
+        $table->bind(['title' => Text::_('PLG_SAMPLEDATA_FAKELEGAL_CATEGORY_TITLE'), 'alias' => 'legal-documents', 'extension' => 'com_content', 'description' => Text::_('PLG_SAMPLEDATA_FAKELEGAL_CATEGORY_DESC'), 'published' => 1, 'access' => 1, 'language' => '*', 'note' => self::MARKER, 'params' => '{}', 'metadata' => '{}']);
         if (!$table->check() || !$table->store()) {
             throw new \RuntimeException(Text::_('PLG_SAMPLEDATA_FAKELEGAL_ERROR_CATEGORY') . ' ' . $table->getError());
         }
@@ -131,12 +137,12 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
         if ($id) {
             $table->load($id);
         }
-        $warning = '<div class="alert alert-warning"><strong>FICTIONAL SAMPLE CONTENT.</strong> This document is generated for demonstration purposes only. It is not a real legal document and must not be used as such.</div>';
+        $warning = Text::_('PLG_SAMPLEDATA_FAKELEGAL_DOCUMENT_WARNING');
         $now = Factory::getDate()->toSql();
         $table->bind([
             'title' => $document['title'], 'alias' => $document['alias'],
             'introtext' => $warning . '<p>' . $document['intro'] . '</p>',
-            'fulltext' => $document['body'] . '<p><em>Fictional details: ACME Inc., 123 Fake Street, Exampletown, www.example.invalid. Email: legal@example.invalid.</em></p>',
+            'fulltext' => $document['body'],
             'state' => 1, 'catid' => $categoryId, 'created' => $now,
             'created_by' => (int) $this->getApplication()->getIdentity()->id,
             'modified' => $now, 'modified_by' => (int) $this->getApplication()->getIdentity()->id,
@@ -156,7 +162,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
         if ((int) $db->loadResult()) {
             return;
         }
-        $query = $db->getQuery(true)->insert('#__menu_types')->columns(['menutype', 'title', 'description'])->values($db->quote('legal') . ', ' . $db->quote('Legal') . ', ' . $db->quote('Generated fictional legal document links.'));
+        $query = $db->getQuery(true)->insert('#__menu_types')->columns(['menutype', 'title', 'description'])->values($db->quote('legal') . ', ' . $db->quote(Text::_('PLG_SAMPLEDATA_FAKELEGAL_MENU_TITLE')) . ', ' . $db->quote(Text::_('PLG_SAMPLEDATA_FAKELEGAL_MENU_DESC')));
         $db->setQuery($query)->execute();
     }
 
@@ -193,7 +199,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
             $table->load($id);
         }
         $table->bind([
-            'title' => 'Legal', 'note' => self::MARKER, 'module' => 'mod_menu',
+            'title' => Text::_('PLG_SAMPLEDATA_FAKELEGAL_MENU_TITLE'), 'note' => self::MARKER, 'module' => 'mod_menu',
             'position' => 'footer', 'published' => 1, 'access' => 1, 'showtitle' => 0,
             'params' => json_encode(['menutype' => 'legal', 'base' => 'index.php', 'tag_id' => '', 'class_sfx' => '', 'showAllChildren' => 0, 'layout' => '_:default', 'moduleclass_sfx' => '', 'cache' => 0]),
             'client_id' => 0, 'language' => '*',

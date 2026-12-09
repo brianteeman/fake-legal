@@ -25,7 +25,7 @@
                     <option value="terms">Terms and Conditions</option>
                     <option value="privacy">Privacy Policy</option>
                     <option value="cookies">Cookie Policy</option>
-                    <option value="impressum">Impressum</option>
+                    <option value="impressum">PLG_SAMPLEDATA_FAKELEGAL_DOC_IMPRESSUM_TITLE</option>
                     <option value="disclaimer">Website Disclaimer</option>
                     <option value="accessibility">Accessibility Statement</option>
                     <option value="returns">Returns and Refunds Policy</option>
