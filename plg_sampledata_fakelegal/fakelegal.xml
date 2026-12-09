@@ -24,7 +24,7 @@
                     type="note"
                     label="PLG_SAMPLEDATA_FAKELEGAL_CONFIG_NOTE_LABEL"
                     description="PLG_SAMPLEDATA_FAKELEGAL_CONFIG_NOTE_DESC"
-                    class="alert alert-warning w-100"
+                    class="alert alert-info w-100"
                 />
                 <field
                     name="documents"

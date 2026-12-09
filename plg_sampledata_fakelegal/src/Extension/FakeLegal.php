@@ -156,7 +156,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
             $article->load($id);
         }
 
-        $warning = Text::_('PLG_SAMPLEDATA_FAKELEGAL_DOCUMENT_WARNING');
+        $warning = '<div class="alert alert-info w-100">' . Text::_('PLG_SAMPLEDATA_FAKELEGAL_DOCUMENT_WARNING') . '</div>';
         $now = Factory::getDate()->toSql();
 
         if (!$article->bind([
