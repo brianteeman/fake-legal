@@ -34,6 +34,7 @@
                     multiple="true"
                     filter="array"
                 >
+                    <option value="all">PLG_SAMPLEDATA_FAKELEGAL_DOC_ALL_TITLE</option>
                     <option value="copyright">PLG_SAMPLEDATA_FAKELEGAL_DOC_COPYRIGHT_TITLE</option>
                     <option value="terms">PLG_SAMPLEDATA_FAKELEGAL_DOC_TERMS_TITLE</option>
                     <option value="privacy">PLG_SAMPLEDATA_FAKELEGAL_DOC_PRIVACY_TITLE</option>

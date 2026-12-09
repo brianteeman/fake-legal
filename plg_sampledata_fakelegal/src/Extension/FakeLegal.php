@@ -79,7 +79,13 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
             if (!is_array($selected)) {
                 $selected = array_filter(explode(',', (string) $selected));
             }
-            $selected = array_values(array_intersect(array_unique($selected), array_keys(self::DOCUMENTS)));
+            $selected = array_unique($selected);
+
+            if (in_array('all', $selected, true)) {
+                $selected = array_keys(self::DOCUMENTS);
+            } else {
+                $selected = array_values(array_intersect($selected, array_keys(self::DOCUMENTS)));
+            }
             if (!$selected) {
                 throw new \RuntimeException(Text::_('PLG_SAMPLEDATA_FAKELEGAL_ERROR_NO_DOCUMENTS'));
             }
