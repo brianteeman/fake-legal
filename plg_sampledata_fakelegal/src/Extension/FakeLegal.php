@@ -176,7 +176,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
     {
         $note = self::MARKER . ':' . $key;
         $id = $this->findId($db, '#__menu', $note);
-        $table = new \Joomla\CMS\Table\MenuTable($db);
+        $table = new \Joomla\Component\Menus\Administrator\Table\MenuTable($db);
         if ($id) {
             $table->load($id);
         } else {
