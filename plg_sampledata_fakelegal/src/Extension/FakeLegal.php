@@ -200,7 +200,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
     private function ensureMenuModule($db): void
     {
         $id = $this->findId($db, '#__modules', self::MARKER);
-        $table = new \Joomla\CMS\Table\ModuleTable($db);
+        $table = new \Joomla\Component\Modules\Administrator\Table\ModuleTable($db);
         if ($id) {
             $table->load($id);
         }
