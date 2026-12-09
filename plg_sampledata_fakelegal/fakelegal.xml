@@ -53,6 +53,7 @@
         <language tag="en-GB">language/en-GB/plg_sampledata_fakelegal.ini</language>
         <language tag="en-GB">language/en-GB/plg_sampledata_fakelegal.sys.ini</language>
     </languages>
+    <changelogurl>https://raw.githubusercontent.com/brianteeman/fake-legal/main/plg_sampledata_fakelegal/changelog.xml</changelogurl>
     <updateservers>
         <server type="extension" name="Fake Legal Updates">https://raw.githubusercontent.com/brianteeman/fake-legal/main/update.xml</server>
     </updateservers>

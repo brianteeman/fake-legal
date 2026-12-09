@@ -7,6 +7,7 @@
         <type>plugin</type>
         <folder>sampledata</folder>
         <version>1.0.0</version>
+        <changelogurl>https://raw.githubusercontent.com/brianteeman/fake-legal/main/plg_sampledata_fakelegal/changelog.xml</changelogurl>
         <client>administrator</client>
         <downloads>
             <downloadurl type="upgrade" format="zip">https://github.com/brianteeman/fake-legal/releases/latest/download/plg_sampledata_fakelegal.zip</downloadurl>
