@@ -138,8 +138,15 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
 
     private function ensureArticle($db, string $key, array $document, int $categoryId): int
     {
-        $note = self::MARKER . ':' . $key;
-        $id = $this->findId($db, '#__content', $note);
+        $note = Text::_('PLG_SAMPLEDATA_FAKELEGAL_DOCUMENT_NOTE');
+        $query = $db->getQuery(true)
+            ->select('id')
+            ->from('#__content')
+            ->where('catid = ' . $categoryId)
+            ->where('alias = ' . $db->quote($document['alias']))
+            ->where('note = ' . $db->quote($note));
+        $db->setQuery($query);
+        $id = (int) $db->loadResult();
         $article = $this->getApplication()
             ->bootComponent('com_content')
             ->getMVCFactory()
@@ -221,8 +228,15 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
 
     private function ensureMenuItem($db, string $key, array $document, int $articleId): void
     {
-        $note = self::MARKER . ':' . $key;
-        $id = $this->findId($db, '#__menu', $note);
+        $note = Text::_('PLG_SAMPLEDATA_FAKELEGAL_DOCUMENT_NOTE');
+        $query = $db->getQuery(true)
+            ->select('id')
+            ->from('#__menu')
+            ->where('menutype = ' . $db->quote('legal'))
+            ->where('alias = ' . $db->quote($document['alias']))
+            ->where('note = ' . $db->quote($note));
+        $db->setQuery($query);
+        $id = (int) $db->loadResult();
         $table = new \Joomla\Component\Menus\Administrator\Table\MenuTable($db);
         if ($id) {
             $table->load($id);
@@ -269,12 +283,15 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
 
     private function removeUnselected($db, array $selected): void
     {
-        $selectedNotes = array_map(static fn ($key) => $db->quote(self::MARKER . ':' . $key), $selected);
-        $notIn = implode(',', $selectedNotes);
+        $note = $db->quote(Text::_('PLG_SAMPLEDATA_FAKELEGAL_DOCUMENT_NOTE'));
+        $selectedAliases = array_map(static fn ($key) => $db->quote(self::DOCUMENTS[$key]), $selected);
+        $notIn = implode(',', $selectedAliases);
+
         foreach (['#__menu', '#__content'] as $table) {
             $query = $db->getQuery(true)->delete($db->quoteName($table))
-                ->where($db->quoteName('note') . ' LIKE ' . $db->quote(self::MARKER . ':%'))
-                ->where($db->quoteName('note') . ' NOT IN (' . $notIn . ')');
+                ->where($db->quoteName('note') . ' = ' . $note)
+                ->where($db->quoteName('alias') . ' NOT IN (' . $notIn . ')');
+
             $db->setQuery($query)->execute();
         }
     }
