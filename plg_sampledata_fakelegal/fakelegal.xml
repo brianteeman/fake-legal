@@ -28,8 +28,10 @@
                 />
                 <field
                     name="documents"
-                    type="checkboxes"
+                    type="list"
                     label="PLG_SAMPLEDATA_FAKELEGAL_FIELD_DOCUMENTS_LABEL"
+                    layout="joomla.form.field.list-fancy-select"
+                    multiple="true"
                     filter="array"
                 >
                     <option value="copyright">PLG_SAMPLEDATA_FAKELEGAL_DOC_COPYRIGHT_TITLE</option>
