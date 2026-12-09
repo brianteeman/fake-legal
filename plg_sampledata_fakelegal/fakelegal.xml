@@ -19,8 +19,19 @@
     <config>
         <fields name="params">
             <fieldset name="basic">
-                <field name="intro" type="note" label="PLG_SAMPLEDATA_FAKELEGAL_CONFIG_NOTE_LABEL" description="PLG_SAMPLEDATA_FAKELEGAL_CONFIG_NOTE_DESC" class="alert alert-warning w-100"/>
-                <field name="documents" type="checkboxes" label="PLG_SAMPLEDATA_FAKELEGAL_FIELD_DOCUMENTS_LABEL" filter="array">
+                <field
+                    name="intro"
+                    type="note"
+                    label="PLG_SAMPLEDATA_FAKELEGAL_CONFIG_NOTE_LABEL"
+                    description="PLG_SAMPLEDATA_FAKELEGAL_CONFIG_NOTE_DESC"
+                    class="alert alert-warning w-100"
+                />
+                <field
+                    name="documents"
+                    type="checkboxes"
+                    label="PLG_SAMPLEDATA_FAKELEGAL_FIELD_DOCUMENTS_LABEL"
+                    filter="array"
+                >
                     <option value="copyright">PLG_SAMPLEDATA_FAKELEGAL_DOC_COPYRIGHT_TITLE</option>
                     <option value="terms">PLG_SAMPLEDATA_FAKELEGAL_DOC_TERMS_TITLE</option>
                     <option value="privacy">PLG_SAMPLEDATA_FAKELEGAL_DOC_PRIVACY_TITLE</option>
