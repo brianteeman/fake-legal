@@ -260,13 +260,14 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
 
     private function ensureMenuModule($db): void
     {
-        $id = $this->findId($db, '#__modules', self::MARKER);
+        $note = Text::_('PLG_SAMPLEDATA_FAKELEGAL_DOCUMENT_NOTE');
+        $id = $this->findId($db, '#__modules', $note);
         $table = new \Joomla\CMS\Table\Module($db);
         if ($id) {
             $table->load($id);
         }
         $table->bind([
-            'title' => Text::_('PLG_SAMPLEDATA_FAKELEGAL_MENU_TITLE'), 'note' => self::MARKER, 'module' => 'mod_menu',
+            'title' => Text::_('PLG_SAMPLEDATA_FAKELEGAL_MENU_TITLE'), 'note' => $note, 'module' => 'mod_menu',
             'position' => 'footer', 'published' => 1, 'access' => 1, 'showtitle' => 0,
             'params' => json_encode(['menutype' => 'legal', 'base' => 'index.php', 'tag_id' => '', 'class_sfx' => '', 'showAllChildren' => 0, 'layout' => '_:default', 'moduleclass_sfx' => '', 'cache' => 0]),
             'client_id' => 0, 'language' => '*',
