@@ -116,7 +116,7 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
     private function ensureCategory($db): int
     {
         $id = $this->findId($db, '#__categories', self::MARKER);
-        $table = new \Joomla\CMS\Table\CategoryTable($db);
+        $table = new \Joomla\Component\Categories\Administrator\Table\CategoryTable($db);
         if ($id) {
             $table->load($id);
         } else {
