@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="sampledata" method="upgrade">
+    <name>PLG_SAMPLEDATA_FAKELEGAL</name>
+    <author>Brian Teeman</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 Brian Teeman</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>brian@teeman.net</authorEmail>
+    <authorUrl>https://brian.teeman.net</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_SAMPLEDATA_FAKELEGAL_XML_DESCRIPTION</description>
+    <namespace path="src">Teeman\Plugin\SampleData\FakeLegal</namespace>
+    <files>
+        <folder plugin="fakelegal">services</folder>
+        <folder>src</folder>
+        <folder>language</folder>
+        <filename>changelog.xml</filename>
+    </files>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="intro"
+                    type="note"
+                    label="PLG_SAMPLEDATA_FAKELEGAL_CONFIG_NOTE_LABEL"
+                    description="PLG_SAMPLEDATA_FAKELEGAL_CONFIG_NOTE_DESC"
+                    class="alert alert-info w-100"
+                />
+                <field
+                    name="documents"
+                    type="list"
+                    label="PLG_SAMPLEDATA_FAKELEGAL_FIELD_DOCUMENTS_LABEL"
+                    layout="joomla.form.field.list-fancy-select"
+                    multiple="true"
+                    filter="array"
+                >
+                    <option value="all">PLG_SAMPLEDATA_FAKELEGAL_DOC_ALL_TITLE</option>
+                    <option value="copyright">PLG_SAMPLEDATA_FAKELEGAL_DOC_COPYRIGHT_TITLE</option>
+                    <option value="terms">PLG_SAMPLEDATA_FAKELEGAL_DOC_TERMS_TITLE</option>
+                    <option value="privacy">PLG_SAMPLEDATA_FAKELEGAL_DOC_PRIVACY_TITLE</option>
+                    <option value="cookies">PLG_SAMPLEDATA_FAKELEGAL_DOC_COOKIES_TITLE</option>
+                    <option value="impressum">PLG_SAMPLEDATA_FAKELEGAL_DOC_IMPRESSUM_TITLE</option>
+                    <option value="disclaimer">PLG_SAMPLEDATA_FAKELEGAL_DOC_DISCLAIMER_TITLE</option>
+                    <option value="accessibility">PLG_SAMPLEDATA_FAKELEGAL_DOC_ACCESSIBILITY_TITLE</option>
+                    <option value="returns">PLG_SAMPLEDATA_FAKELEGAL_DOC_RETURNS_TITLE</option>
+                    <option value="shipping">PLG_SAMPLEDATA_FAKELEGAL_DOC_SHIPPING_TITLE</option>
+                    <option value="community">PLG_SAMPLEDATA_FAKELEGAL_DOC_COMMUNITY_TITLE</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+    <languages>
+        <language tag="en-GB">language/en-GB/plg_sampledata_fakelegal.ini</language>
+        <language tag="en-GB">language/en-GB/plg_sampledata_fakelegal.sys.ini</language>
+    </languages>
+    <updateservers>
+        <server type="extension" name="Fake Legal Updates">https://raw.githubusercontent.com/brianteeman/fake-legal/main/update.xml</server>
+    </updateservers>
+</extension>

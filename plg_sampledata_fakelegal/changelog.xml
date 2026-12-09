@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<changelogs>
+    <changelog>
+        <element>fakelegal</element>
+        <type>plugin</type>
+        <version>1.0.0</version>
+        <release>December 2026</release>
+        <description>First stable release.</description>
+        <changelogs>
+            <changelog>Generate fictional legal and informational documents for demonstration sites.</changelog>
+            <changelog>Create a Legal category, menu, menu items and footer menu module.</changelog>
+            <changelog>Support selecting individual documents or all documents.</changelog>
+            <changelog>Assign generated content to the current language on multilingual sites.</changelog>
+            <changelog>Display a clear fictional-content notice at the end of each generated article.</changelog>
+        </changelogs>
+    </changelog>
+    <changelog>
+        <element>fakelegal</element>
+        <type>plugin</type>
+        <version>0.1.0</version>
+        <release>December 2026</release>
+        <description>Initial development version.</description>
+        <changelogs><changelog>Initial plugin structure.</changelog></changelogs>
+    </changelog>
+</changelogs>
