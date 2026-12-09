@@ -15,6 +15,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Session\Session;
+use Joomla\CMS\Workflow\Workflow;
 use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Event\SubscriberInterface;
 
@@ -139,26 +140,72 @@ final class FakeLegal extends CMSPlugin implements SubscriberInterface
     {
         $note = self::MARKER . ':' . $key;
         $id = $this->findId($db, '#__content', $note);
-        $table = new \Joomla\Component\Content\Administrator\Table\ArticleTable($db);
+        $article = $this->getApplication()
+            ->bootComponent('com_content')
+            ->getMVCFactory()
+            ->createTable('Article', 'Administrator', ['dbo' => $db]);
+
         if ($id) {
-            $table->load($id);
+            $article->load($id);
         }
+
         $warning = Text::_('PLG_SAMPLEDATA_FAKELEGAL_DOCUMENT_WARNING');
         $now = Factory::getDate()->toSql();
-        $table->bind([
-            'title' => $document['title'], 'alias' => $document['alias'],
+
+        if (!$article->bind([
+            'title' => $document['title'],
+            'alias' => $document['alias'],
             'introtext' => $warning . '<p>' . $document['intro'] . '</p>',
             'fulltext' => $document['body'],
-            'state' => 1, 'catid' => $categoryId, 'created' => $now,
+            'state' => 1,
+            'catid' => $categoryId,
+            'created' => $now,
             'created_by' => (int) $this->getApplication()->getIdentity()->id,
-            'modified' => $now, 'modified_by' => (int) $this->getApplication()->getIdentity()->id,
-            'access' => 1, 'language' => '*', 'note' => $note,
-            'attribs' => '{}', 'metadata' => '{}', 'urls' => '{}', 'images' => '{}',
-        ]);
-        if (!$table->check() || !$table->store()) {
-            throw new \RuntimeException('Could not save ' . $document['title'] . ': ' . $table->getError());
+            'publish_up' => $now,
+            'modified' => $now,
+            'modified_by' => (int) $this->getApplication()->getIdentity()->id,
+            'access' => 1,
+            'language' => '*',
+            'note' => $note,
+            'attribs' => '{}',
+            'metadata' => '{}',
+            'urls' => '{}',
+            'images' => '{}',
+            'version' => 1,
+            'ordering' => 0,
+        ])) {
+            throw new \\RuntimeException('Could not bind ' . $document['title'] . ': ' . $article->getError());
         }
-        return (int) $table->id;
+
+        if (!$article->check() || !$article->store(true)) {
+            throw new \\RuntimeException('Could not save ' . $document['title'] . ': ' . $article->getError());
+        }
+
+        $articleId = (int) $article->get('id');
+        $workflow = new Workflow('com_content.article', $this->getApplication(), $db);
+        $stageId = (int) $workflow->getDefaultStageByCategory($categoryId);
+
+        if (!$stageId) {
+            throw new \\RuntimeException('Could not determine the default workflow stage for ' . $document['title'] . '.');
+        }
+
+        $associationQuery = $db->getQuery(true)
+            ->select('item_id')
+            ->from('#__workflow_associations')
+            ->where('item_id = ' . $articleId)
+            ->where('extension = ' . $db->quote('com_content.article'));
+        $db->setQuery($associationQuery);
+        $hasAssociation = (bool) $db->loadResult();
+
+        $associationSaved = $hasAssociation
+            ? $workflow->updateAssociations([$articleId], $stageId)
+            : $workflow->createAssociation($articleId, $stageId);
+
+        if (!$associationSaved) {
+            throw new \\RuntimeException('Could not create the workflow association for ' . $document['title'] . '.');
+        }
+
+        return $articleId;
     }
 
     private function ensureMenu($db): void
