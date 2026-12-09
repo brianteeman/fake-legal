@@ -21,16 +21,16 @@
             <fieldset name="basic">
                 <field name="intro" type="note" label="PLG_SAMPLEDATA_FAKELEGAL_CONFIG_NOTE_LABEL" description="PLG_SAMPLEDATA_FAKELEGAL_CONFIG_NOTE_DESC" class="alert alert-warning w-100"/>
                 <field name="documents" type="checkboxes" label="PLG_SAMPLEDATA_FAKELEGAL_FIELD_DOCUMENTS_LABEL" filter="array">
-                    <option value="copyright">Copyright Notice</option>
-                    <option value="terms">Terms and Conditions</option>
-                    <option value="privacy">Privacy Policy</option>
-                    <option value="cookies">Cookie Policy</option>
+                    <option value="copyright">PLG_SAMPLEDATA_FAKELEGAL_DOC_COPYRIGHT_TITLE</option>
+                    <option value="terms">PLG_SAMPLEDATA_FAKELEGAL_DOC_TERMS_TITLE</option>
+                    <option value="privacy">PLG_SAMPLEDATA_FAKELEGAL_DOC_PRIVACY_TITLE</option>
+                    <option value="cookies">PLG_SAMPLEDATA_FAKELEGAL_DOC_COOKIES_TITLE</option>
                     <option value="impressum">PLG_SAMPLEDATA_FAKELEGAL_DOC_IMPRESSUM_TITLE</option>
-                    <option value="disclaimer">Website Disclaimer</option>
-                    <option value="accessibility">Accessibility Statement</option>
-                    <option value="returns">Returns and Refunds Policy</option>
-                    <option value="shipping">Shipping Policy</option>
-                    <option value="community">Community Guidelines</option>
+                    <option value="disclaimer">PLG_SAMPLEDATA_FAKELEGAL_DOC_DISCLAIMER_TITLE</option>
+                    <option value="accessibility">PLG_SAMPLEDATA_FAKELEGAL_DOC_ACCESSIBILITY_TITLE</option>
+                    <option value="returns">PLG_SAMPLEDATA_FAKELEGAL_DOC_RETURNS_TITLE</option>
+                    <option value="shipping">PLG_SAMPLEDATA_FAKELEGAL_DOC_SHIPPING_TITLE</option>
+                    <option value="community">PLG_SAMPLEDATA_FAKELEGAL_DOC_COMMUNITY_TITLE</option>
                 </field>
             </fieldset>
         </fields>
