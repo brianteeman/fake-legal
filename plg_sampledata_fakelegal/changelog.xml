@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<changelogs>
+    <changelog>
+        <element>fakelegal</element>
+        <type>plugin</type>
+        <version>0.1.0</version>
+        <release>December 2026</release>
+        <description>Initial development version.</description>
+        <changelogs><changelog>Initial plugin structure.</changelog></changelogs>
+    </changelog>
+</changelogs>
